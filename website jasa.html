@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Suntik Followers by DanSTR</title>
+  <!-- Font Awesome untuk ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0a0a0c;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: #e0e0e0;
+    }
+
+    .container {
+      max-width: 500px;
+      width: 100%;
+      background: radial-gradient(circle at 20% 20%, #1f1f2b, #0f0f13);
+      border-radius: 28px;
+      padding: 24px 20px 30px;
+      box-shadow: 0 25px 50px -8px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Header box ala ASCII */
+    .ascii-header {
+      background: #373b3c;
+      border: 1px solid #3a3a4a;
+      border-radius: 18px;
+      padding: 14px 10px;
+      margin-bottom: 24px;
+      text-align: center;
+      font-family: 'Courier New', 'Fira Code', monospace;
+      font-weight: bold;
+      color: #ffffff;
+      box-shadow: 0 8px 0 rgba(0,0,0,0.3);
+      letter-spacing: 1px;
+      line-height: 1.5;
+      white-space: pre;
+      font-size: 0.9rem;
+      background: linear-gradient(145deg, #13131c, #08080f);
+    }
+
+    .ascii-header span {
+      color: #ff000d;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    .brand-title {
+      text-align: center;
+      font-size: 1.7rem;
+      font-weight: 700;
+      margin: 5px 0 10px;
+      background: linear-gradient(135deg, #d99eff, #a970ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 1px;
+      text-shadow: 0 0 15px rgba(170, 100, 255, 0.5);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #2a1e3a;
+      padding: 4px 14px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #cfb3ff;
+      margin-bottom: 20px;
+      border: 1px solid #5a4b73;
+      letter-spacing: 0.5px;
+    }
+
+    .platform-section {
+      background: rgba(20, 20, 28, 0.7);
+      backdrop-filter: blur(14px);
+      border-radius: 22px;
+      padding: 18px 16px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 20px -10px black;
+    }
+
+    .platform-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #f0e6ff;
+      border-bottom: 1px dashed #4a3f60;
+      padding-bottom: 8px;
+    }
+
+    .platform-header i {
+      font-size: 1.6rem;
+      color: #b77eff;
+      filter: drop-shadow(0 0 6px #a259ff);
+    }
+
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .service-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 14px;
+      padding: 10px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .service-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: #7b5cb0;
+    }
+
+    .service-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .service-left i {
+      font-size: 1.2rem;
+      width: 22px;
+      color: #c9a9ff;
+      text-align: center;
+    }
+
+    .service-name {
+      font-weight: 600;
+      color: #ddd;
+      font-size: 0.95rem;
+    }
+
+    .service-desc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .quantity {
+      background: #232136;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #bfa5ff;
+      font-weight: 600;
+    }
+
+    .price {
+      font-weight: 700;
+      color: #3cff00;
+      background: #ff000000;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+      border: 1px solid #ed020200;
+    }
+
+    .small-note {
+      font-size: 0.7rem;
+      color: #9a8bb0;
+      margin-top: 4px;
+      text-align: right;
+      font-style: italic;
+    }
+
+    .emoji-chat-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .keuntungan-box {
+      background: #191e26;
+      border-radius: 18px;
+      padding: 16px;
+      margin: 20px 0 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: 12px;
+      border: 1px solid #2e3340;
+    }
+
+    .keuntungan-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #bbccf0;
+    }
+
+    .keuntungan-item i {
+      color: #6dd5b8;
+      font-size: 1rem;
+    }
+
+    .link-channel {
+      text-align: center;
+      margin: 15px 0 18px;
+    }
+
+    .link-channel a {
+      color: #c2aaff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      background: #1b1428;
+      padding: 10px 18px;
+      border-radius: 30px;
+      display: inline-block;
+      word-break: break-all;
+      border: 1px solid #4f3d77;
+      transition: 0.2s;
+    }
+
+    .link-channel a i {
+      margin-right: 6px;
+    }
+
+    .link-channel a:hover {
+      background: #2a1f40;
+      border-color: #b195ff;
+    }
+
+    .order-button {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #25d366;
+      color: #000;
+      font-weight: 700;
+      padding: 16px 22px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      text-decoration: none;
+      margin: 10px 0 12px;
+      background: linear-gradient(135deg, #2ce684, #1db954);
+      box-shadow: 0 12px 25px -8px #00a63b;
+      transition: all 0.25s;
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.8px;
+    }
+
+    .order-button:hover {
+      transform: scale(1.02);
+      box-shadow: 0 18px 30px -6px #00c04b;
+    }
+
+    .admin-number {
+      text-align: center;
+      font-size: 0.9rem;
+      background: #11131c;
+      padding: 10px;
+      border-radius: 30px;
+      color: #bebebe;
+      margin-top: 6px;
+    }
+
+    hr {
+      border-color: #2d2d3a;
+      margin: 18px 0 12px;
+      opacity: 0.4;
+    }
+
+    @media (max-width: 400px) {
+      .container {
+        padding: 16px 14px;
+      }
+      .price {
+        font-size: 0.8rem;
+        padding: 4px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    
+    <!-- ASCII Art Header -->
+    <div class="ascii-header">
+╔════════════════════╗<br>
+║<span> Suntik followers </span> ║<br>
+║<span>    by DanSTR      </span> ║<br>
+╚════════════════════╝
+    </div>
+
+    <div style="text-align: center; margin-bottom: 5px;">
+      <span class="badge"><i class="fas fa-bolt"></i> PRICE LIST UPDATE</span>
+    </div>
+
+    <!-- TIKTOK -->
+    <div class="platform-section">
+      <div class="platform-header">
+        <i class="fab fa-tiktok"></i> TIKTOK
+      </div>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-user-friends"></i> <span class="service-name">Followers</span></div>
+          <div class="service-desc">
+            <span class="quantity">50</span> <span class="price">Rp 2.000</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-user"></i> <span class="service-name">Followers</span></div>
+          <div class="service-desc">
+            <span class="quantity">100</span> <span class="price">Rp 4.000</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-user"></i> <span class="service-name">Followers</span></div>
+          <div class="service-desc">
+            <span class="quantity">200</span> <span class="price">Rp 8.000</span>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-user"></i> <span class="service-name">Followers</span></div>
+          <div class="service-desc">
+            <span class="quantity">300</span> <span class="price">Rp 11.000</span>
+          </div>
+        </div>
+        <div class="small-note">Dan seterusnya...</div>
+        
+        <div style="margin-top: 6px;"></div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-heart"></i> <span class="service-name">Likes</span></div>
+          <div class="service-desc"><span class="quantity">1.000</span> <span class="price">Rp 3.000</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-heart"></i> <span class="service-name">Likes</span></div>
+          <div class="service-desc"><span class="quantity">5.000</span> <span class="price">Rp 10.000</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-heart"></i> <span class="service-name">Likes</span></div>
+          <div class="service-desc"><span class="quantity">10.000</span> <span class="price">Rp 17.000</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-heart"></i> <span class="service-name">Likes</span></div>
+          <div class="service-desc"><span class="quantity">20.000</span> <span class="price">Rp 21.000</span></div>
+        </div>
+        <div class="small-note">Dan seterusnya...</div>
+
+        <div style="margin-top: 6px;"></div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-eye"></i> <span class="service-name">Views</span></div>
+          <div class="service-desc"><span class="quantity">1.000</span> <span class="price">Rp 2.000</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-eye"></i> <span class="service-name">Views</span></div>
+          <div class="service-desc"><span class="quantity">10.000</span> <span class="price">Rp 3.000</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-eye"></i> <span class="service-name">Views</span></div>
+          <div class="service-desc"><span class="quantity">20.000</span> <span class="price">Rp 19.000</span></div>
+        </div>
+        <div class="small-note">Dan seterusnya...</div>
+      </div>
+    </div>
+
+    <!-- INSTAGRAM -->
+    <div class="platform-section">
+      <div class="platform-header">
+        <i class="fab fa-instagram"></i> INSTAGRAM
+      </div>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-users"></i> <span class="service-name">Followers</span></div>
+          <div class="service-desc"><span class="quantity">1.000</span> <span class="price">Rp 10.000</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-users"></i> <span class="service-name">Followers</span></div>
+          <div class="service-desc"><span class="quantity">2.000</span> <span class="price">Rp 16.000</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-users"></i> <span class="service-name">Followers</span></div>
+          <div class="service-desc"><span class="quantity">3.000</span> <span class="price">Rp 25.000</span></div>
+        </div>
+        <div class="small-note">Dan seterusnya...</div>
+      </div>
+    </div>
+
+    <!-- SALURAN WHATSAPP -->
+    <div class="platform-section">
+      <div class="platform-header">
+        <i class="fab fa-whatsapp"></i> SALURAN WHATSAPP
+      </div>
+      <div class="service-list">
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-user-check"></i> <span class="service-name">Pengikut</span></div>
+          <div class="service-desc"><span class="quantity">100</span> <span class="price">Rp 7.000</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-user-check"></i> <span class="service-name">Pengikut</span></div>
+          <div class="service-desc"><span class="quantity">200</span> <span class="price">Rp 14.000</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="fas fa-user-check"></i> <span class="service-name">Pengikut</span></div>
+          <div class="service-desc"><span class="quantity">300</span> <span class="price">Rp 20.000</span></div>
+        </div>
+        <div class="small-note">Dan seterusnya...</div>
+      </div>
+      
+      <div style="margin-top: 16px;">
+        <div class="service-item">
+          <div class="service-left"><i class="far fa-grin-tongue-wink"></i> <span class="service-name">Emoji Chat</span></div>
+          <div class="service-desc"><span class="quantity">100E</span> <span class="price">Rp 3.000</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="far fa-grin-squint"></i> <span class="service-name">Emoji Chat</span></div>
+          <div class="service-desc"><span class="quantity">200E</span> <span class="price">Rp 6.500</span></div>
+        </div>
+        <div class="service-item">
+          <div class="service-left"><i class="far fa-smile-wink"></i> <span class="service-name">Emoji Chat</span></div>
+          <div class="service-desc"><span class="quantity">300E</span> <span class="price">Rp 10.000</span></div>
+        </div>
+        <div class="small-note">Dan seterusnya...</div>
+      </div>
+    </div>
+
+    <!-- KEUNTUNGAN -->
+    <div class="keuntungan-box">
+      <div class="keuntungan-item"><i class="fas fa-bolt"></i> Proses Cepat</div>
+      <div class="keuntungan-item"><i class="fas fa-shield-alt"></i>menaikan kepercayaan diri</div>
+      <div class="keuntungan-item"><i class="far fa-clock"></i> Order Kapan Saja</div>
+    </div>
+
+    <!-- Link Saluran -->
+    <div class="link-channel">
+      <a href="https://whatsapp.com/channel/0029VbBUbuw60eBg64sAMg1D" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-whatsapp"></i> Saluran WhatsApp Store
+      </a>
+    </div>
+
+    <div class="link-channel">
+        <a href="https://whatsapp.com/channel/0029Vb74F7bKQuJQlUA3v10E" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-whatsapp"></i> Saluran WhatsApp Testimoni
+        </a>
+    </div>
+
+
+    <!-- Tombol Order -->
+    <a href="https://wa.me/6282154925645?text=Halo admin saya mau order suntik followers" target="_blank" class="order-button">
+      <i class="fab fa-whatsapp"></i> ORDER SEKARANG
+    </a>
+    
+    <div class="admin-number">
+      <i class="far fa-user-circle"></i> Chat Admin : 6282154925645
+    </div>
+    
+    <hr>
+    <div style="text-align: center; font-size: 0.7rem; color: #6a6a7a; margin-top: 8px;">
+      ⚡ Suntik Followers by DanSTR • 2026
+    </div>
+  </div>
+</body>
+</html>
